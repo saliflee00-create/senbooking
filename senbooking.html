@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>SenBooking Pro</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #020617;
+  color: white;
+}
+
+/* HEADER */
+header {
+  padding: 20px;
+  background: #020617;
+  text-align: center;
+  border-bottom: 1px solid #1e293b;
+}
+
+/* HERO */
+.hero {
+  padding: 60px 20px;
+  text-align: center;
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)),
+  url("https://source.unsplash.com/1600x900/?hotel,resort");
+  background-size: cover;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+/* FILTERS */
+.filters {
+  text-align: center;
+  margin: 20px;
+}
+
+input, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  margin: 5px;
+}
+
+/* GRID */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+
+/* CARD */
+.card {
+  background: #0f172a;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: gold;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.content {
+  padding: 15px;
+}
+
+.rating {
+  color: gold;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.btn {
+  display: block;
+  text-align: center;
+  background: #22c55e;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🇸🇳 SenBooking Pro</h2>
+</header>
+
+<div class="hero">
+  <h1>Trouve ton hôtel au Sénégal</h1>
+</div>
+
+<div class="filters">
+  <input type="text" id="search" placeholder="Ville...">
+  <select id="priceFilter">
+    <option value="">Tous les prix</option>
+    <option value="low">-50€</option>
+    <option value="mid">50€ - 100€</option>
+    <option value="high">100€+</option>
+  </select>
+</div>
+
+<div class="container" id="list">
+
+<!-- HOTEL -->
+<div class="card" data-city="dakar" data-price="high">
+  <div class="badge">Luxe</div>
+  <img src="https://source.unsplash.com/400x300/?luxury-hotel">
+  <div class="content">
+    <h3>Radisson Blu Dakar</h3>
+    <p>📍 Dakar</p>
+    <p class="rating">★★★★★</p>
+    <p>Vue mer • Piscine • Restaurant • WiFi</p>
+    <p class="price">120€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+<div class="card" data-city="dakar" data-price="high">
+  <div class="badge">Populaire</div>
+  <img src="https://source.unsplash.com/400x300/?hotel-room">
+  <div class="content">
+    <h3>Pullman Dakar</h3>
+    <p>📍 Dakar</p>
+    <p class="rating">★★★★★</p>
+    <p>Salle sport • WiFi • Bar</p>
+    <p class="price">150€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+<div class="card" data-city="saly" data-price="mid">
+  <div class="badge">Top</div>
+  <img src="https://source.unsplash.com/400x300/?beach-resort">
+  <div class="content">
+    <h3>Lamantin Beach Resort</h3>
+    <p>📍 Saly</p>
+    <p class="rating">★★★★☆</p>
+    <p>Plage • Spa • Piscine</p>
+    <p class="price">80€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+<div class="card" data-city="saly" data-price="mid">
+  <img src="https://source.unsplash.com/400x300/?resort-pool">
+  <div class="content">
+    <h3>Royam Hotel</h3>
+    <p>📍 Saly</p>
+    <p class="rating">★★★★☆</p>
+    <p>Plage • Restaurant • WiFi</p>
+    <p class="price">70€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+<div class="card" data-city="saint-louis" data-price="low">
+  <img src="https://source.unsplash.com/400x300/?africa-hotel">
+  <div class="content">
+    <h3>Hôtel de la Poste</h3>
+    <p>📍 Saint-Louis</p>
+    <p class="rating">★★★☆☆</p>
+    <p>Clim • WiFi • Restaurant</p>
+    <p class="price">40€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+<div class="card" data-city="casamance" data-price="mid">
+  <img src="https://source.unsplash.com/400x300/?eco-lodge">
+  <div class="content">
+    <h3>Les Collines de Niassam</h3>
+    <p>📍 Casamance</p>
+    <p class="rating">★★★★★</p>
+    <p>Nature • Calme • Vue</p>
+    <p class="price">90€/nuit</p>
+    <a href="https://wa.me/221XXXXXXXXX" class="btn">Réserver</a>
+  </div>
+</div>
+
+</div>
+
+<script>
+const search = document.getElementById("search");
+const priceFilter = document.getElementById("priceFilter");
+const cards = document.querySelectorAll(".card");
+
+function filter() {
+  let s = search.value.toLowerCase();
+  let p = priceFilter.value;
+
+  cards.forEach(card => {
+    let city = card.dataset.city;
+    let price = card.dataset.price;
+
+    let show = true;
+
+    if (s && !city.includes(s)) show = false;
+    if (p && price !== p) show = false;
+
+    card.style.display = show ? "block" : "none";
+  });
+}
+
+search.addEventListener("keyup", filter);
+priceFilter.addEventListener("change", filter);
+</script>
+
+</body>
+</html>
